@@ -2,6 +2,7 @@ import TabButton from "./TabButton";
 import TabContent from "./TabContent";
 import { EXAMPLES } from "../../data";
 import { useState } from "react";
+import Section from "../Section";
 
 export default function TabContents(props) {
 	const [selected, setSelected] = useState(null);
@@ -10,13 +11,12 @@ export default function TabContents(props) {
 		setSelected(selectedButton);
 	}
 	return (
-		<section id='examples'>
-			<h2>Examples</h2>
+		<Section title="Examples" id='examples'>
 			<menu>
 				{Object.keys(EXAMPLES).map((key) => (
 					<TabButton
 						key={key}
-						onSelect={() => handleSelect(key)}
+						onClick={() => handleSelect(key)}
 						isSelected={selected === key}>
 						{key}
 					</TabButton>
@@ -25,8 +25,8 @@ export default function TabContents(props) {
 			<section id='tab-content'>
 				{!selected ?
 					<p>Please select a topic</p>
-				:	<TabContent {...EXAMPLES[selected]} />}
+					: <TabContent {...EXAMPLES[selected]} />}
 			</section>
-		</section>
+		</Section>
 	);
 }
